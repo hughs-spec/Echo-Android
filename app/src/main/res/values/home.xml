@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="home_description">桌宠在小米系统桌面用动画指向可见的相机、音乐、餐饮、AI 等图标。开启后允许 Echo 检查活动窗口，仅匹配小米桌面的图标名称和位置。在本机即时处理，不保存、不上传、不截图，不点击或打开应用。关闭桌宠后停止匹配。</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+<color name="echo_base">#F5F8FB</color>
+<style name="WhaleTheme" parent="EchoBase"/>
+<style name="EchoBase" parent="android:style/Theme.Material.Light.NoActionBar">
+ <item name="android:fontFamily">sans</item>
+ <item name="android:windowBackground">#EAF0FC</item>
+ <item name="android:windowLightStatusBar">true</item>
+ <item name="android:statusBarColor">#EAF0FC</item>
+ <item name="android:navigationBarColor">#EAF0FC</item>
+ <item name="android:colorAccent">#526691</item>
+</style>
+<style name="VoiceGateTheme" parent="android:style/Theme.Material.Light.Dialog.NoActionBar">
+ <item name="android:windowBackground">@android:color/transparent</item>
+ <item name="android:backgroundDimAmount">0.15</item>
+ <item name="android:windowNoTitle">true</item>
+ <item name="android:colorAccent">#5F57BE</item>
+</style>
+</resources>

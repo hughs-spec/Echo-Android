@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "file": "ripple-parts.png",
+  "reading": {
+    "motif": "tide", "cover": "#5064C1", "paper": "#FFF9EC",
+    "ink": "#292558", "trim": "#89DEF0",
+    "width": 27, "height": 16, "palmInset": 2.6, "line": 0.62,
+    "turnAt": 0.49, "curl": 6.8
+  },
+  "sole": 146, "stance": 8.8, "weight": 0.92, "gain": 0.95,
+  "flex": 0.6, "armGain": 1, "hipSwing": 0.94, "spring": 0.82,
+  "parts": {
+    "head": [0,0,576,528,288,486,0.166666667],
+    "blink": [576,0,1152,528,864,486,0.166666667],
+    "wink": [1152,0,1728,528,1440,486,0.166666667],
+    "torso": [0,528,360,888,180,762,0.166666667],
+    "tail": [360,528,744,888,420,696,0.166666667],
+    "sleeve": [744,528,876,672,810,576,0.166666667],
+    "cuff": [876,528,996,636,936,564,0.166666667],
+    "grip": [996,528,1116,636,1056,552,0.166666667],
+    "spread": [1116,528,1260,660,1176,558,0.166666667],
+    "leg": [1260,528,1380,672,1320,570,0.166666667],
+    "calf": [1380,528,1500,630,1440,570,0.166666667],
+    "shoe": [1500,528,1644,648,1578,552,0.166666667],
+    "hand": [744,672,894,864,810,714,0.166666667],
+    "open": [894,672,1044,864,960,714,0.166666667],
+    "boot": [1044,672,1188,840,1122,714,0.166666667]
+  },
+  "sockets": {
+    "root": [0,124], "chest": [0,0], "head": [0,-33], "tail": [9,-0.5],
+    "upperL": [-13,-25,23], "lowerL": [0,9.4,-14], "palmL": [0,11.21],
+    "upperR": [13,-25,-23], "lowerR": [0,9.4,14], "palmR": [0,11.21],
+    "thighL": [-8.2,0], "shinL": [0,8.1], "footL": [0,14],
+    "thighR": [8.2,0], "shinR": [0,8.1], "footR": [0,14]
+  },
+  "layers": [
+    ["tail","tail"], ["shinR","boot",true], ["shinL","boot"],
+    ["thighR","leg",true], ["thighL","leg"],
+    ["upperR","sleeve",true], ["upperL","sleeve"],
+    ["chest","torso"], ["head","head"],
+    ["lowerR","hand",true], ["lowerL","hand"]
+  ],
+  "articulation": {
+    "wallPose": {
+      "style": "beg", "bodyInset": 40.5, "headInset": 45.55,
+      "wristInset": 8.6, "palmAngle": 116, "height": -1.15,
+      "look": 16, "peekMs": 12200, "peek": 2.6, "sweepTail": true,
+      "mitten": true
+    },
+    "wrist": 6.66, "palm": 4.55, "ankle": 4.4,
+    "energy": 1.01, "turn": 0.92, "shoulder": 1, "reach": 0.98,
+    "legSwing": 1.05, "headLift": 0.48,
+    "pupil": [[195,360,37,48],[381,360,37,48]],
+    "forearmClearance": 19, "standingBias": 0, "gesture": 1,
+    "elbowCover": 2.2, "holdHeight": 0.465, "forearmDepth": 0.7
+  }
+}

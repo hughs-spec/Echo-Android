@@ -1,0 +1,11 @@
+Echo uses sherpa-onnx v1.13.8 (k2-fsa), Zipformer zh-14M (2023-02-23),
+Kotlin stdlib 1.9.25 (JetBrains), Tesseract4Android 4.9.0 (Adaptech),
+Tesseract OCR and tessdata_fast chi_sim and eng (Tesseract contributors).
+These components are distributed under the Apache License, Version 2.0.
+See apache.txt and README.md. ONNX Runtime (Microsoft) is distributed under
+the MIT License, see ort-license.txt.
+https://github.com/k2-fsa/sherpa-onnx
+https://github.com/adaptech-cz/Tesseract4Android
+https://github.com/tesseract-ocr/tessdata_fast
+https://github.com/JetBrains/kotlin
+https://github.com/microsoft/onnxruntime

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+ <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+ <application android:extractNativeLibs="true" android:icon="@mipmap/echo" android:roundIcon="@mipmap/echo" android:label="Echo Community" android:theme="@style/WhaleTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+  <activity android:name=".VoiceGate" android:theme="@style/VoiceGateTheme" android:exported="false" android:launchMode="singleTask" android:taskAffinity="io.github.hughsspec.echo.voice" android:excludeFromRecents="true"/>
+  <activity android:name=".Main" android:exported="true" android:launchMode="singleTop" android:enableOnBackInvokedCallback="false">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+   <intent-filter>
+    <action android:name="android.intent.action.SEND"/><action android:name="android.intent.action.SEND_MULTIPLE"/>
+    <category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/>
+   </intent-filter>
+  </activity>
+  <provider android:name=".MemoryFile" android:authorities="io.github.hughsspec.echo.memory" android:exported="false" android:grantUriPermissions="true"/>
+  <receiver android:name=".Reminders" android:exported="false">
+   <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+  </receiver>
+  <service android:name=".HomeGuide" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true" android:label="Echo 桌面图标互动">
+   <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+   <meta-data android:name="android.accessibilityservice" android:resource="@xml/echo_home"/>
+  </service>
+  <service android:name=".SpeechWorker" android:process=":speech" android:exported="false" android:stopWithTask="true"/>
+  <service android:name=".FloatPet" android:stopWithTask="false" android:exported="false" android:foregroundServiceType="specialUse|microphone">
+   <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started interactive animated companion, local notes and reminders in a floating window"/>
+  </service>
+ </application>
+</manifest>
