@@ -6,17 +6,9 @@
   <p><a href="BUILDING.md">构建安装</a> · <a href="docs/characters.md">制作角色</a> · <a href="docs/privacy.md">隐私与自托管</a> · <a href="LICENSE">MIT</a></p>
 </div>
 
-## 在 Flip5 外屏上使用泡泡
+## 旧外屏预览版已停止分发
 
-**[下载 7.2-community-flip5.1 安装包和校验文件](https://github.com/hughs-spec/Echo-Android/releases/tag/v7.2-community-flip5.1)** · [通用社区版](https://github.com/hughs-spec/Echo-Android/tree/main)
-
-这个版本面向 Galaxy Z Flip5 美版 **SM-F731U** 的 748 × 720 外屏，适合主要在合盖状态使用的手机。悬浮窗固定在匹配的外屏，不会随展开自动转到内屏。其他型号或未检测到该外屏时保留系统默认显示行为。
-
-1. 安装 ARM64 APK，在支持外屏启动应用的桌面中打开 **Echo Community · Flip5**。
-2. 进入右上角设置，开启悬浮桌宠并允许「显示在其他应用上层」。触摸和拖动无需麦克风或无障碍权限。三星系统仍可能限制某些应用或权限页面在外屏打开。
-3. 回到桌面，轻触泡泡或把它拖到边缘。想把它拉回来，从露出的身体向内拖。输入文字时，键盘会盖在桌宠上方，Echo 内剩余空间过小时会收起悬浮麦克风。
-
-外屏版与通用社区版、正式版分别保存数据。建议一次只打开一只悬浮桌宠。这个预览版完成了构建、签名和包内容检查。相同的外屏适配已在另一角色版本上实测，泡泡安装包尚未单独上机。
+此分支保留早期开发记录。Flip5 的小屏适配由 Echo 完整版统一提供。请参阅[小屏适配说明](https://github.com/hughs-spec/Echo-Android/blob/main/README.md#小屏适配)。旧社区预览版与完整版使用不同包名，本地数据不会自动合并。
 
 ## 和泡泡一起找海
 
@@ -51,7 +43,7 @@ Windows PowerShell 下使用 `python` 和 `.\gradlew.bat`。生成的调试包�
 
 ## 社区版的范围
 
-这里发布的是 **7.2-community-flip5.1** 安卓客户端。默认构建没有申请联网权限，无需激活码。离线回复依靠本地规则和资料检索，未内置通用大语言模型。
+这里保留的是 **7.2-community-flip5.1** 安卓客户端。默认构建没有申请联网权限，无需激活码。离线回复依靠本地规则和资料检索，未内置通用大语言模型。
 
 社区版提供原创角色泡泡及其[绘制源码](art/Ripple.java)。正式版的角色原画、私有后台、管理功能、签名密钥和分发渠道均未打包。想扩展对话能力可阅读[自托管接口约定](docs/privacy.md#自托管接口)。
 
