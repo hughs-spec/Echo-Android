@@ -15,7 +15,7 @@ import javax.crypto.spec.*;
 // authenticated separately, so viewing a large attachment needs little memory.
 public final class MemoryFile extends ContentProvider {
     static final int BLOCK=128*1024,LIMIT=64*1024*1024;
-    static final String AUTH="io.github.hughsspec.echo.memory";
+    static final String AUTH=BuildConfig.APPLICATION_ID+".memory";
     static Uri uri(String id){return new Uri.Builder().scheme("content").authority(AUTH).appendPath(id).build();}
     static File path(Context c,String id)throws IOException{
         if(id==null||!id.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"))throw new FileNotFoundException();

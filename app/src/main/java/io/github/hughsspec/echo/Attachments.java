@@ -18,7 +18,7 @@ final class Attachments {
     static final ExecutorService io=Executors.newSingleThreadExecutor();
     static final Handler ui=new Handler(Looper.getMainLooper());
     static final int PICK=83;
-    static final String OWNER="io.github.hughsspec.echo";
+    static final String OWNER=BuildConfig.APPLICATION_ID;
     static void pick(Main a){
         try{a.startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE)
             .putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true),PICK);}

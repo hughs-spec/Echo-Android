@@ -50,7 +50,8 @@ final class MicPill extends View {
     @Override protected void onDraw(Canvas c){
         int saved=c.save();
         c.translate(getWidth()*.5f,getHeight()*.30f);
-        c.scale(density,density);
+        float inkScale=Math.min(density, Math.min(getWidth(),getHeight())/48f);
+        c.scale(inkScale,inkScale);
         boolean large=recording||opening||warning;
         float w=large?22:held?19:18,h=large?13:held?11.5f:11;
         ink.setStyle(Paint.Style.FILL);

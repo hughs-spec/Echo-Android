@@ -8,8 +8,8 @@
  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
  <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
- <application android:extractNativeLibs="true" android:icon="@mipmap/echo" android:roundIcon="@mipmap/echo" android:label="Echo Community" android:theme="@style/WhaleTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
-  <activity android:name=".VoiceGate" android:theme="@style/VoiceGateTheme" android:exported="false" android:launchMode="singleTask" android:taskAffinity="io.github.hughsspec.echo.voice" android:excludeFromRecents="true"/>
+ <application android:extractNativeLibs="true" android:icon="@mipmap/echo" android:roundIcon="@mipmap/echo" android:label="Echo Community · Flip5" android:theme="@style/WhaleTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+  <activity android:name=".VoiceGate" android:theme="@style/VoiceGateTheme" android:exported="false" android:launchMode="singleTask" android:taskAffinity="${applicationId}.voice" android:excludeFromRecents="true"/>
   <activity android:name=".Main" android:exported="true" android:launchMode="singleTop" android:enableOnBackInvokedCallback="false">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
    <intent-filter>
@@ -17,7 +17,7 @@
     <category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/>
    </intent-filter>
   </activity>
-  <provider android:name=".MemoryFile" android:authorities="io.github.hughsspec.echo.memory" android:exported="false" android:grantUriPermissions="true"/>
+  <provider android:name=".MemoryFile" android:authorities="${applicationId}.memory" android:exported="false" android:grantUriPermissions="true"/>
   <receiver android:name=".Reminders" android:exported="false">
    <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
   </receiver>

@@ -1,6 +1,6 @@
 # 构建 Echo Android 社区版
 
-社区版使用包名 `io.github.hughsspec.echo`，版本名 `7.2-community`，版本码 41。它可以和原版并排安装，两者各自保存数据。这个工程面向 Android 8.0（API 26）或以上的 **arm64-v8a** 设备。纯 x86 模拟器没有匹配的离线识别库。
+社区外屏版使用包名 `io.github.hughsspec.echo.flip5`，版本名 `7.2-community-flip5.1`，版本码 41。它可与通用社区版和正式版并排安装，各自保存数据。工程面向 Android 8.0（API 26）或以上的 **arm64-v8a** 设备。外屏路径仅在 Android 12 及以上、型号 SM-F731U 且 1 号显示屏尺寸匹配时启用。纯 x86 模拟器没有匹配的离线识别库。
 
 ## 准备环境
 
@@ -32,7 +32,11 @@ python3 scripts/prepare.py
 ./gradlew :app:assembleDebug
 ```
 
-[Android 调试构建](https://developer.android.com/build/building-cmdline)会使用本机调试签名。生成的文件是 `app/build/outputs/apk/debug/app-debug.apk`。无需原版签名密钥。仓库没有配置生产签名或应用分发。
+[Android 调试构建](https://developer.android.com/build/building-cmdline)使用本机调试签名。生成的文件是 `app/build/outputs/apk/debug/app-debug.apk`。调试包不能覆盖签名不同的 GitHub 安装包。若需保留数据，请勿卸载已安装的版本。
+
+## 发布构建
+
+运行 `./gradlew :app:assembleRelease :app:lintRelease` 生成并检查未签名包 `app/build/outputs/apk/release/app-release-unsigned.apk`。分发前使用 Android Build Tools 的 `apksigner` 签名，并用 `apksigner verify --verbose --print-certs` 核验。仓库不包含签名密钥。GitHub 外屏预览版的签名证书 SHA-256 为 `0cc2cafbdd4875538a6bf70fb8ef426c82d7d37f32c4c04c9bc75a401de8ab7b`。APK 文件本身的 SHA-256 见对应 Release 的校验文件。
 
 ## 依赖和校验
 

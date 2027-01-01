@@ -14,8 +14,8 @@ import static android.view.WindowManager.LayoutParams.*;
 public class FloatPet extends Service implements Pocket.Host, PressVoice.Host, SharedPreferences.OnSharedPreferenceChangeListener {
     static final String PROTECT_CHAT="protect_chat";
     static volatile boolean on,microphone;
-    static final String KEEP="keep_pet36",RESTORE="io.github.hughsspec.echo.RESTORE";
-    static final String REQUEST="io.github.hughsspec.echo.REQUEST",STOP_REV="pet_stop_revision";
+    static final String KEEP="keep_pet36",RESTORE=BuildConfig.APPLICATION_ID+".RESTORE";
+    static final String REQUEST=BuildConfig.APPLICATION_ID+".REQUEST",STOP_REV="pet_stop_revision";
     static boolean wanted(Context c){return c.getSharedPreferences("local",0).getBoolean(KEEP,false);}
     static long stopRevision(Context c){return c.getSharedPreferences("local",0).getLong(STOP_REV,0);}
     static void closeOverlay(Context c){
@@ -79,7 +79,7 @@ public class FloatPet extends Service implements Pocket.Host, PressVoice.Host, S
         }
     }
     int offsetX,offsetY;
-    static final String ARM="io.github.hughsspec.echo.ARM";
+    static final String ARM=BuildConfig.APPLICATION_ID+".ARM";
     boolean foregroundOnly,gatePress,amber;
     float gateX,gateY;
     static boolean needsWindow(){return active!=null&&active.foregroundOnly;}
@@ -185,6 +185,38 @@ public class FloatPet extends Service implements Pocket.Host, PressVoice.Host, S
     SharedPreferences prefs;
     PetMind mind;
     WindowManager wm;
+    // Flip5 cover-only build. Never attach the pet to HDMI or a virtual display.
+    private Context coverWindows;
+    private int coverWidth;
+    private WindowManager petWindows(){
+        if(Build.VERSION.SDK_INT>=31 && "SM-F731U".equals(Build.MODEL)){
+            android.hardware.display.DisplayManager dm=getSystemService(android.hardware.display.DisplayManager.class);
+            Display cover=dm.getDisplay(1);
+            if(cover!=null){
+                Point size=new Point();
+                cover.getRealSize(size);
+                Display.Mode mode=cover.getMode();
+                if((mode.getPhysicalWidth()==748 && mode.getPhysicalHeight()==720)
+                    ||(size.x==748 && size.y==720)||(size.x==720 && size.y==748)){
+                    coverWindows=createWindowContext(cover,TYPE_APPLICATION_OVERLAY,null);
+                    WindowManager windows=coverWindows.getSystemService(WindowManager.class);
+                    coverWidth=windows.getCurrentWindowMetrics().getBounds().width();
+                    return windows;
+                }
+            }
+        }
+        return getSystemService(WindowManager.class);
+    }
+    @Override public android.content.res.Resources getResources(){
+        return coverWindows==null?super.getResources():coverWindows.getResources();
+    }
+    private float pageScale(Main page){
+        if(coverWindows==null || page==null || page.root==null || page.root.getWidth()<1)return 1;
+        return page.root.getWidth()/(float)width;
+    }
+    private int coverUnit(int original) {
+        return coverWindows==null?dp(original):Math.round(original*coverWidth/770f);
+    }
     WindowManager.LayoutParams pos,button,caption;
     FrameLayout body;
     Sprite sprite;
@@ -278,7 +310,7 @@ public class FloatPet extends Service implements Pocket.Host, PressVoice.Host, S
         try{
             foreground(!recover);
             if(body==null){
-                wm=getSystemService(WindowManager.class);
+                wm=petWindows();
                 createViews();
                 active=this;fitPage();visibility(unlocked());
                 wm.addView(body,pos);wm.addView(mic,button);wm.addView(bubble,caption);
@@ -297,10 +329,23 @@ public class FloatPet extends Service implements Pocket.Host, PressVoice.Host, S
     WindowManager.LayoutParams window(int w,int h){
         WindowManager.LayoutParams p=new WindowManager.LayoutParams(w,h,TYPE_APPLICATION_OVERLAY,FLAG_NOT_FOCUSABLE|FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT);
         p.gravity=Gravity.TOP|Gravity.LEFT;p.windowAnimations=0;
+        if(coverWindows!=null && Build.VERSION.SDK_INT>=28){
+            // A non-focusable overlay with ALT_FOCUSABLE_IM sits below the keyboard.
+            p.flags|=FLAG_ALT_FOCUSABLE_IM;
+            p.layoutInDisplayCutoutMode=LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER;
+            p.setTitle("EchoCover");
+        }
         return p;
     }
     void createViews(){
         body=new FrameLayout(this);
+        if(coverWindows!=null && Build.VERSION.SDK_INT>=29){
+            // Limit the gesture exception to the small draggable sprite window.
+            body.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
+                if(r>l&&b>t)v.setSystemGestureExclusionRects(
+                    java.util.Collections.singletonList(new Rect(0,0,r-l,b-t)));
+            });
+        }
         body.setOnDragListener((v,e)->{
             if(e.getAction()==DragEvent.ACTION_DRAG_STARTED)return !hidden&&e.getClipDescription()!=null;
             if(e.getAction()==DragEvent.ACTION_DROP&&!hidden&&unlocked())Attachments.dropPet(this,e);
@@ -354,7 +399,8 @@ public class FloatPet extends Service implements Pocket.Host, PressVoice.Host, S
             return handled;
         });
         bubble=new ReplyBubble(this);
-        pos=window(dp(82),dp(156));button=window(dp(48),dp(48));caption=window(WRAP_CONTENT,WRAP_CONTENT);
+        int micSide=coverWindows==null?dp(48):coverUnit(70);
+        pos=window(dp(82),dp(156));button=window(micSide,micSide);caption=window(WRAP_CONTENT,WRAP_CONTENT);
         caption.flags|=FLAG_NOT_TOUCHABLE;secure();
         resize();pos.x=prefs.getInt("x",width-pos.width-dp(24));pos.y=prefs.getInt("y",height/3);
         wall=prefs.getInt("wall36",0);skin();quiet=SystemClock.elapsedRealtime()+40000;waitUntil=quiet;
@@ -367,6 +413,12 @@ public class FloatPet extends Service implements Pocket.Host, PressVoice.Host, S
             Insets in=m.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());
             offsetX=in.left;offsetY=in.top;
             width=m.getBounds().width()-in.left-in.right;height=m.getBounds().height()-in.top-in.bottom;
+            if(coverWindows!=null){
+                coverWidth=m.getBounds().width();
+                button.width=button.height=coverUnit(70);
+                // Keep Palm's bottom tabs available to the user.
+                height-=Math.round(coverWidth*0.12f);
+            }
         }else height-=dp(48);
         bubble.fit(this);
     }
@@ -384,7 +436,7 @@ public class FloatPet extends Service implements Pocket.Host, PressVoice.Host, S
         idle=0;
         photo.load();sprite.refreshSkin();boolean fixed=ChatPortrait.fixed(this);
         sprite.setVisibility(fixed?View.GONE:View.VISIBLE);
-        pos.width=dp(fixed?92:Math.min(156,Math.max(72,sprite.role.sheet.optInt("width",100))));pos.height=dp(fixed?100:156);
+        pos.width=coverUnit(fixed?92:Math.min(156,Math.max(72,sprite.role.sheet.optInt("width",100))));pos.height=coverUnit(fixed?100:156);
         if(wall!=0)pos.x=wall<0?0:width-pos.width;
         else if(anchor)pos.x=center-pos.width/2;
         sprite.wall(wall);
@@ -408,17 +460,28 @@ public class FloatPet extends Service implements Pocket.Host, PressVoice.Host, S
         if(pos==null||naturalHeight<=0)return;
         Main page=reader.get();
         int next=page==null?0:page.petBottom();
-        if(next>0)next=Math.max(1,next-offsetY);
+        float units=pageScale(page);
+        if(next>0)next=Math.max(1,Math.round(next/units)-offsetY);
         int center=freeCenter>=0?freeCenter:pos.x+pos.width/2;
         int side=0;
-        if(page!=null&&page.showingSettings&&!hidden){
+        if(page!=null&&(page.showingSettings||coverWindows!=null)&&!hidden){
             int size=Math.max(dp(80),Math.min(dp(232),width*26/100));
             side=wall<0||wall==0&&center<width/2?-size:size;
         }
-        if(page!=null)page.reserveSide(side,offsetX,offsetX+width);
+        if(page!=null)page.reserveSide(page.showingSettings?Math.round(side*units):0,
+            Math.round(offsetX*units),Math.round((offsetX+width)*units));
         int previous=sheetBottom;
         sheetBottom=next;
         int targetHeight=edge.heightFor(side);
+        if(coverWindows!=null){
+            // On the cover the keyboard can leave just one line above Echo's
+            // composer. Its own voice button remains accessible while typing.
+            int space=room()-coverUnit(5);
+            boolean compact=page!=null&&next>0&&space<targetHeight+button.height+dp(4);
+            if(compact)targetHeight=Math.max(1,Math.min(space,targetHeight));
+            body.setVisibility(hidden||targetHeight<coverUnit(36)?View.GONE:View.VISIBLE);
+            mic.setVisibility(hidden||compact?View.GONE:View.VISIBLE);
+        }
         int targetWidth=Math.max(1,Math.round((float)naturalWidth*targetHeight/naturalHeight));
         if(previous==next&&rail==side&&pos.height==targetHeight&&pos.width==targetWidth)return;
         // A settings lane may be active before the first measured bottom.
